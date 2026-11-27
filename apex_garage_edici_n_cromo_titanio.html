@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>APEX GARAGE | Edición Cromo — Turbos y Válvulas de Alivio CNC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Chakra Petch', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#07080A',
+                            900: '#0B0D11',
+                            850: '#101318',
+                            800: '#161920',
+                            700: '#20252F',
+                        },
+                        chrome: {
+                            50: '#F8FAFC',
+                            100: '#F1F5F9',
+                            200: '#E2E8F0',
+                            300: '#CBD5E1',
+                            400: '#94A3B8',
+                            500: '#64748B',
+                            600: '#475569',
+                        },
+                        titanium: {
+                            300: '#D1D5DB',
+                            400: '#9CA3AF',
+                            500: '#6B7280',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #090A0D;
+            color: #F1F5F9;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(226, 232, 240, 0.07) 0%, transparent 55%),
+                linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+            background-size: 100% 100%, 36px 36px, 36px 36px;
+        }
+
+        /* Liquid Chrome Text & Surface Gradients */
+        .chrome-text {
+            background: linear-gradient(135deg, #FFFFFF 0%, #CBD5E1 28%, #64748B 50%, #F8FAFC 74%, #94A3B8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .chrome-btn {
+            background: linear-gradient(135deg, #F8FAFC 0%, #CBD5E1 45%, #94A3B8 55%, #E2E8F0 100%);
+            color: #090A0D;
+            box-shadow: 0 4px 20px rgba(226, 232, 240, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .chrome-btn:hover {
+            background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 45%, #CBD5E1 55%, #FFFFFF 100%);
+            box-shadow: 0 8px 28px rgba(248, 250, 252, 0.3), inset 0 1px 0 #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .brushed-panel {
+            background: linear-gradient(160deg, rgba(26, 30, 38, 0.92) 0%, rgba(13, 15, 20, 0.96) 100%);
+            border: 1px solid rgba(203, 213, 225, 0.14);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 32px rgba(0, 0, 0, 0.55);
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .brushed-panel:hover {
+            border-color: rgba(248, 250, 252, 0.42);
+            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 16px 36px -8px rgba(203, 213, 225, 0.18);
+            transform: translateY(-3px);
+        }
+
+        .carbon-weave {
+            background-color: #0C0E13;
+            background-image: 
+                linear-gradient(45deg, #141820 25%, transparent 25%), 
+                linear-gradient(-45deg, #141820 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, #141820 75%), 
+                linear-gradient(-45deg, transparent 75%, #141820 75%);
+            background-size: 10px 10px;
+            background-position: 0 0, 0 5px, 5px -5px, -5px 0px;
+        }
+
+        .apex-logo-chrome {
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 10px rgba(226, 232, 240, 0.2));
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+        }
+
+        .group:hover .apex-logo-chrome {
+            transform: scale(1.06);
+            filter: drop-shadow(0 6px 16px rgba(255, 255, 255, 0.28));
+        }
+
+        /* Specular Sweep Animation */
+        @keyframes chromeShine {
+            0% { transform: translateX(-120%) skewX(-20deg); }
+            100% { transform: translateX(220%) skewX(-20deg); }
+        }
+        .shine-sweep::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 45%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent);
+            animation: chromeShine 6s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #090A0D; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
+    </style>
+</head>
+<body class="antialiased selection:bg-chrome-200 selection:text-obsidian-950 overflow-x-hidden">
+
+    <!-- Toast Notifications -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Header & Chrome Navigation -->
+    <header class="sticky top-0 z-40 bg-obsidian-950/90 backdrop-blur-md border-b border-chrome-300/15">
+        <!-- Top Metallic Promo Ribbon -->
+        <div class="bg-gradient-to-r from-obsidian-800 via-chrome-600/40 to-obsidian-800 border-b border-white/10 text-chrome-100 text-xs py-1.5 px-4 text-center font-medium tracking-wide">
+            ENVÍO ASEGURADO GRATIS EN PEDIDOS DESDE $4,500 MXN • CUPÓN DE TALLER: <span class="font-mono font-bold bg-white/15 px-2 py-0.5 rounded text-white border border-white/20">APEX10</span> (10% DTO.)
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between py-3">
+                <!-- Brand Monogram Logo -->
+                <a href="#inicio" class="flex items-center gap-3.5 group">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-chrome-400/20 via-obsidian-900 to-black flex items-center justify-center shadow-lg border border-chrome-200/30 group-hover:border-white/60 transition-all p-1.5 relative overflow-hidden">
+                        <div class="absolute inset-0 bg-gradient-to-tr from-white/10 via-transparent to-chrome-200/20 pointer-events-none"></div>
+                        <svg class="w-full h-full apex-logo-chrome" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logotipo Cromado Apex Garage">
+                            <defs>
+                                <linearGradient id="navGunmetal" x1="20" y1="20" x2="195" y2="175" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#475569"/>
+                                    <stop offset="35%" stop-color="#1E293B"/>
+                                    <stop offset="70%" stop-color="#0F172A"/>
+                                    <stop offset="100%" stop-color="#334155"/>
+                                </linearGradient>
+                                <linearGradient id="navMirrorChrome" x1="35" y1="150" x2="205" y2="55" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#64748B"/>
+                                    <stop offset="25%" stop-color="#CBD5E1"/>
+                                    <stop offset="50%" stop-color="#FFFFFF"/>
+                                    <stop offset="75%" stop-color="#94A3B8"/>
+                                    <stop offset="100%" stop-color="#F8FAFC"/>
+                                </linearGradient>
+                                <linearGradient id="navBevel" x1="15" y1="15" x2="205" y2="175" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#FFFFFF"/>
+                                    <stop offset="45%" stop-color="#94A3B8"/>
+                                    <stop offset="75%" stop-color="#E2E8F0"/>
+                                    <stop offset="100%" stop-color="#475569"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Main Outer Arch -->
+                            <path d="M28 134 C54 88 76 34 102 22 C116 16 127 24 136 42 C145 60 156 66 177 56 C161 68 144 76 131 66 C122 59 116 40 106 39 C93 38 74 79 44 128 Z"
+                                  fill="url(#navGunmetal)" stroke="url(#navBevel)" stroke-width="2.2" stroke-linejoin="round"/>
+                            <!-- Inner Peak Chevron -->
+                            <path d="M64 102 C77 77 88 52 103 48 C115 45 124 61 133 78 L120 84 C113 71 108 61 102 62 C95 64 85 83 76 99 Z"
+                                  fill="url(#navGunmetal)" stroke="url(#navBevel)" stroke-width="2" stroke-linejoin="round"/>
+                            <!-- Lower-Left Dynamic Loop & Crossbar -->
+                            <path d="M14 168 C33 130 62 105 112 88 C152 74 184 62 206 43 C192 66 162 84 114 101 C72 116 48 134 39 152 C49 144 63 139 76 138 C59 148 44 162 35 171 C26 174 18 173 14 168 Z"
+                                  fill="url(#navGunmetal)" stroke="url(#navBevel)" stroke-width="2.2" stroke-linejoin="round"/>
+                            <!-- Mirror Chrome Center Ribbon -->
+                            <path d="M46 141 C72 121 108 107 148 92 C173 82 191 72 203 58 C191 78 170 92 140 104 C104 118 72 128 46 141 Z"
+                                  fill="url(#navMirrorChrome)" stroke="#FFFFFF" stroke-width="1.2"/>
+                            <!-- Lower-Right Twin Tail -->
+                            <path d="M92 126 C118 119 138 124 152 144 C163 159 175 168 197 171 C174 175 153 172 141 154 C129 136 114 128 92 126 Z"
+                                  fill="url(#navGunmetal)" stroke="url(#navMirrorChrome)" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M153 102 C164 97 175 91 183 84 C174 102 173 123 184 146 C188 154 193 161 199 166 C185 161 174 148 167 131 C162 119 159 109 153 102 Z"
+                                  fill="url(#navGunmetal)" stroke="url(#navBevel)" stroke-width="2" stroke-linejoin="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl sm:text-2xl tracking-wider text-white block leading-none">
+                            APEX <span class="chrome-text">GARAGE</span>
+                        </span>
+                        <span class="text-[10px] uppercase tracking-[0.24em] text-chrome-400 font-semibold">Chrome & Billet Boost Tech</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-chrome-300">
+                    <a href="#inicio" class="hover:text-white transition-colors">Inicio</a>
+                    <a href="#catalogo" onclick="filterCategory('Todos')" class="hover:text-white transition-colors">Catálogo</a>
+                    <a href="#catalogo" onclick="filterCategory('Turbos')" class="hover:text-white transition-colors">Turbos</a>
+                    <a href="#catalogo" onclick="filterCategory('Válvulas de Alivio')" class="hover:text-white transition-colors">Válvulas de Alivio</a>
+                    <a href="#configurador" class="flex items-center gap-1.5 text-white bg-white/10 hover:bg-white/15 px-3 py-1.5 rounded-lg border border-chrome-300/25 font-semibold transition-all">
+                        <svg class="w-4 h-4 text-chrome-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                        Configurador Boost
+                    </a>
+                    <a href="#garantia" class="hover:text-white transition-colors">Garantía CNC</a>
+                </nav>
+
+                <!-- Cart & Mobile Controls -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCartDrawer(true)" class="relative flex items-center gap-2 bg-obsidian-800 hover:bg-obsidian-700 text-white px-3.5 py-2.5 rounded-xl border border-chrome-300/25 transition-all active:scale-95 shadow-md">
+                        <svg class="w-5 h-5 text-chrome-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden sm:inline text-sm font-semibold">Carrito</span>
+                        <span id="cart-badge" class="chrome-btn text-xs font-mono font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center">0</span>
+                    </button>
+
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-xl bg-obsidian-800 border border-chrome-300/20 text-chrome-200 hover:text-white" aria-label="Abrir menú">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-obsidian-900 border-t border-chrome-300/15 px-4 pt-3 pb-5 space-y-2">
+            <a href="#inicio" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-chrome-200 hover:bg-white/5 font-medium">Inicio</a>
+            <a href="#catalogo" onclick="filterCategory('Todos'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-chrome-200 hover:bg-white/5 font-medium">Catálogo Completo</a>
+            <a href="#catalogo" onclick="filterCategory('Turbos'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-chrome-200 hover:bg-white/5 font-medium">Turbos Serie Apex</a>
+            <a href="#catalogo" onclick="filterCategory('Válvulas de Alivio'); toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-chrome-200 hover:bg-white/5 font-medium">Válvulas de Alivio (BOV)</a>
+            <a href="#configurador" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-white bg-white/10 border border-white/15 font-semibold">⚙ Configurador de Setup Boost</a>
+            <a href="#garantia" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-chrome-200 hover:bg-white/5 font-medium">Garantía CNC y Contacto</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative overflow-hidden border-b border-chrome-300/15">
+        <!-- Metallic Ambient Glows -->
+        <div class="absolute -top-28 -left-24 w-96 h-96 bg-chrome-200/10 rounded-full blur-[130px] pointer-events-none"></div>
+        <div class="absolute top-1/2 right-0 w-96 h-96 bg-slate-400/10 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <!-- Giant Chrome Monogram Watermark -->
+        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.055] select-none overflow-hidden">
+            <svg class="w-[700px] max-w-none h-auto" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M28 134 C54 88 76 34 102 22 C116 16 127 24 136 42 C145 60 156 66 177 56 C161 68 144 76 131 66 C122 59 116 40 106 39 C93 38 74 79 44 128 Z" fill="#F8FAFC"/>
+                <path d="M64 102 C77 77 88 52 103 48 C115 45 124 61 133 78 L120 84 C113 71 108 61 102 62 C95 64 85 83 76 99 Z" fill="#CBD5E1"/>
+                <path d="M14 168 C33 130 62 105 112 88 C152 74 184 62 206 43 C192 66 162 84 114 101 C72 116 48 134 39 152 C49 144 63 139 76 138 C59 148 44 162 35 171 C26 174 18 173 14 168 Z" fill="#FFFFFF"/>
+                <path d="M92 126 C118 119 138 124 152 144 C163 159 175 168 197 171 C174 175 153 172 141 154 C129 136 114 128 92 126 Z" fill="#E2E8F0"/>
+                <path d="M153 102 C164 97 175 91 183 84 C174 102 173 123 184 146 C188 154 193 161 199 166 C185 161 174 148 167 131 C162 119 159 109 153 102 Z" fill="#CBD5E1"/>
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Copy -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/5 border border-chrome-300/25 text-xs font-mono font-semibold tracking-wider uppercase text-chrome-200">
+                        <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+                        CHRO-TECH BILLET SERIES • INDUCCIÓN FORZADA
+                    </div>
+
+                    <h1 class="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-tight text-white leading-[1.06]">
+                        DOMINA LA PRESIÓN. <br>
+                        <span class="chrome-text">
+                            LIBERA EL BOOST.
+                        </span>
+                    </h1>
+
+                    <p class="text-chrome-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Turbocargadores de doble rodamiento cerámico y válvulas de alivio mecanizadas en aluminio aeroespacial <strong class="text-white">6061-T6 con acabado cromo espejo</strong>. Cero fugas de presión, respuesta inmediata de spool y acústica pura de competencia.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row gap-4 pt-2">
+                        <a href="#catalogo" class="chrome-btn inline-flex items-center justify-center gap-2 font-bold px-7 py-4 rounded-xl active:scale-95 text-center">
+                            <span>Explorar Catálogo Cromado</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                        </a>
+                        <a href="#configurador" class="inline-flex items-center justify-center gap-2 bg-obsidian-800 hover:bg-obsidian-700 text-white font-semibold px-7 py-4 rounded-xl border border-chrome-300/25 transition-all active:scale-95 text-center">
+                            <svg class="w-5 h-5 text-chrome-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
+                            <span>Configurar Mi Setup</span>
+                        </a>
+                    </div>
+
+                    <!-- Metallic Pillars -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-chrome-300/15">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-chrome-300/25 flex items-center justify-center text-white shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Balanceo VSR 180k RPM</p>
+                                <p class="text-xs text-chrome-400">Certificado en banco láser</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-chrome-300/25 flex items-center justify-center text-chrome-200 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Aluminio Billet CNC</p>
+                                <p class="text-xs text-chrome-400">Sellos Viton hasta 45 PSI</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-white/5 border border-chrome-300/25 flex items-center justify-center text-chrome-200 shrink-0">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"/></svg>
+                            </div>
+                            <div>
+                                <p class="text-sm font-bold text-white">Envío Express México</p>
+                                <p class="text-xs text-chrome-400">Entrega asegurada 24–72h</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Chrome Telemetry Showcase -->
+                <div class="lg:col-span-5">
+                    <div class="carbon-weave shine-sweep rounded-2xl border border-chrome-300/30 p-6 sm:p-8 relative shadow-2xl overflow-hidden">
+                        <div class="flex items-center justify-between border-b border-chrome-300/15 pb-4 mb-5">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 rounded-lg bg-obsidian-950 border border-chrome-300/30 p-1.5 flex items-center justify-center shrink-0">
+                                    <svg class="w-full h-full" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M28 134 C54 88 76 34 102 22 C116 16 127 24 136 42 C145 60 156 66 177 56 C161 68 144 76 131 66 C122 59 116 40 106 39 C93 38 74 79 44 128 Z" fill="#334155" stroke="#F8FAFC" stroke-width="2"/>
+                                        <path d="M64 102 C77 77 88 52 103 48 C115 45 124 61 133 78 L120 84 C113 71 108 61 102 62 C95 64 85 83 76 99 Z" fill="#1E293B" stroke="#CBD5E1" stroke-width="2"/>
+                                        <path d="M14 168 C33 130 62 105 112 88 C152 74 184 62 206 43 C192 66 162 84 114 101 C72 116 48 134 39 152 C49 144 63 139 76 138 C59 148 44 162 35 171 C26 174 18 173 14 168 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+                                        <path d="M46 141 C72 121 108 107 148 92 C173 82 191 72 203 58 C191 78 170 92 140 104 C104 118 72 128 46 141 Z" fill="#F8FAFC"/>
+                                        <path d="M92 126 C118 119 138 124 152 144 C163 159 175 168 197 171 C174 175 153 172 141 154 C129 136 114 128 92 126 Z" fill="#1E293B" stroke="#E2E8F0" stroke-width="2"/>
+                                        <path d="M153 102 C164 97 175 91 183 84 C174 102 173 123 184 146 C188 154 193 161 199 166 C185 161 174 148 167 131 C162 119 159 109 153 102 Z" fill="#1E293B" stroke="#E2E8F0" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <span class="text-[11px] font-mono text-chrome-400 uppercase tracking-widest">TELEMETRÍA DE FLUJO</span>
+                                    <h3 class="font-display font-bold text-lg text-white">APEX CHROME-SPEC</h3>
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/10 text-white border border-chrome-200/30 text-xs font-mono font-bold">
+                                42 PSI MAX
+                            </span>
+                        </div>
+
+                        <!-- Polished Chrome Turbo & BOV Blueprint -->
+                        <div class="my-4 flex justify-center">
+                            <svg class="w-full max-w-[340px] h-auto drop-shadow-[0_12px_25px_rgba(226,232,240,0.2)]" viewBox="0 0 360 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <defs>
+                                    <linearGradient id="polishedHousing" x1="55" y1="35" x2="290" y2="195" gradientUnits="userSpaceOnUse">
+                                        <stop offset="0%" stop-color="#E2E8F0"/>
+                                        <stop offset="30%" stop-color="#64748B"/>
+                                        <stop offset="55%" stop-color="#F8FAFC"/>
+                                        <stop offset="80%" stop-color="#334155"/>
+                                        <stop offset="100%" stop-color="#94A3B8"/>
+                                    </linearGradient>
+                                    <linearGradient id="chromePipe" x1="0" y1="0" x2="1" y2="1">
+                                        <stop offset="0%" stop-color="#FFFFFF"/>
+                                        <stop offset="50%" stop-color="#94A3B8"/>
+                                        <stop offset="100%" stop-color="#E2E8F0"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <circle cx="145" cy="115" r="92" stroke="#475569" stroke-width="1" stroke-dasharray="4 4"/>
+                                <circle cx="145" cy="115" r="74" stroke="#E2E8F0" stroke-opacity="0.3" stroke-width="1"/>
+
+                                <!-- Polished Chrome Compressor Housing -->
+                                <path d="M145 35C95 35 55 72 55 118C55 164 95 198 145 198C190 198 225 166 232 125H295V72H208C193 49 171 35 145 35Z" fill="url(#polishedHousing)" stroke="#FFFFFF" stroke-width="2"/>
+
+                                <!-- V-Band Outlet Flange -->
+                                <rect x="292" y="66" width="12" height="65" rx="3" fill="url(#chromePipe)" stroke="#475569" stroke-width="1.5"/>
+
+                                <!-- Inlet Shroud -->
+                                <circle cx="145" cy="118" r="52" fill="#0F172A" stroke="#E2E8F0" stroke-width="3"/>
+                                <circle cx="145" cy="118" r="44" fill="#07080A" stroke="#94A3B8" stroke-width="1.5"/>
+
+                                <!-- Titanium 11-Blade Wheel -->
+                                <g stroke="#F8FAFC" stroke-width="2.2" stroke-linecap="round">
+                                    <path d="M145 78C152 92 150 104 145 118"/>
+                                    <path d="M180 98C166 100 156 107 145 118"/>
+                                    <path d="M180 138C171 126 159 121 145 118"/>
+                                    <path d="M145 158C138 144 140 132 145 118"/>
+                                    <path d="M110 138C124 136 134 129 145 118"/>
+                                    <path d="M110 98C119 110 131 115 145 118"/>
+                                </g>
+                                <circle cx="145" cy="118" r="10" fill="url(#chromePipe)" stroke="#0F172A" stroke-width="2"/>
+                                <circle cx="145" cy="118" r="4" fill="#0F172A"/>
+
+                                <!-- Billet Chrome Blow-Off Valve -->
+                                <g transform="translate(245, 132)">
+                                    <rect x="18" y="0" width="54" height="14" rx="4" fill="url(#chromePipe)" stroke="#FFFFFF" stroke-width="1"/>
+                                    <rect x="24" y="14" width="42" height="28" rx="3" fill="#1E293B" stroke="#CBD5E1" stroke-width="1.5"/>
+                                    <rect x="14" y="42" width="62" height="16" rx="4" fill="url(#chromePipe)" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    <circle cx="28" cy="50" r="3.5" fill="#090A0D"/>
+                                    <circle cx="45" cy="50" r="3.5" fill="#090A0D"/>
+                                    <circle cx="62" cy="50" r="3.5" fill="#090A0D"/>
+                                    <rect x="28" y="58" width="34" height="10" rx="2" fill="#94A3B8"/>
+                                    <path d="M8 46L0 42M8 54L0 58M82 46L90 42M82 54L90 58" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+                                </g>
+
+                                <!-- Blueprint Callouts -->
+                                <polyline points="92,65 65,42 18,42" stroke="#E2E8F0" stroke-width="1.2"/>
+                                <circle cx="92" cy="65" r="3" fill="#FFFFFF"/>
+                                <text x="18" y="36" fill="#F8FAFC" font-family="monospace" font-size="10" font-weight="bold">TURBINA TITANIO CNC</text>
+
+                                <polyline points="290,145 315,125 352,125" stroke="#CBD5E1" stroke-width="1.2"/>
+                                <text x="275" y="119" fill="#E2E8F0" font-family="monospace" font-size="10" font-weight="bold">SONIC-BOV 50MM</text>
+                            </svg>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2 pt-4 border-t border-chrome-300/15 text-center">
+                            <div class="bg-obsidian-950/90 p-2.5 rounded-xl border border-white/10">
+                                <span class="block text-[10px] text-chrome-400 uppercase">Acabado</span>
+                                <span class="font-display font-bold text-sm text-white">Cromo Espejo</span>
+                            </div>
+                            <div class="bg-obsidian-950/90 p-2.5 rounded-xl border border-white/10">
+                                <span class="block text-[10px] text-chrome-400 uppercase">Cartucho</span>
+                                <span class="font-display font-bold text-sm text-chrome-200">Dual Ceramic</span>
+                            </div>
+                            <div class="bg-obsidian-950/90 p-2.5 rounded-xl border border-white/10">
+                                <span class="block text-[10px] text-chrome-400 uppercase">Capacidad</span>
+                                <span class="font-display font-bold text-sm text-white">Hasta 850 HP</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog Section -->
+    <section id="catalogo" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+            <div>
+                <span class="text-chrome-400 font-mono text-xs uppercase tracking-widest font-bold">// LÍNEA DE PRODUCTOS APEX GARAGE</span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-1">CATÁLOGO DE ALTO RENDIMIENTO</h2>
+                <p class="text-chrome-400 text-sm sm:text-base mt-2 max-w-2xl">
+                    Componentes diseñados bajo ingeniería propia de <strong class="text-chrome-200">Apex Garage</strong>. Filtra por categoría o revisa la ficha técnica de cada pieza.
+                </p>
+            </div>
+
+            <!-- Search & Sort -->
+            <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+                <div class="relative flex-1 sm:w-64">
+                    <input type="text" id="search-input" oninput="renderCatalog()" placeholder="Buscar Spool-X1, Sonic-BOV, 44mm..." 
+                        class="w-full bg-obsidian-800 border border-chrome-300/20 focus:border-white rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-chrome-500 outline-none transition-colors">
+                    <svg class="w-4 h-4 text-chrome-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </div>
+
+                <select id="sort-select" onchange="renderCatalog()" class="bg-obsidian-800 border border-chrome-300/20 focus:border-white rounded-xl px-4 py-2.5 text-sm text-chrome-100 outline-none cursor-pointer">
+                    <option value="featured">Ordenar: Destacados</option>
+                    <option value="price-asc">Precio: Menor a Mayor</option>
+                    <option value="price-desc">Precio: Mayor a Menor</option>
+                    <option value="hp-desc">Potencia: Mayor HP</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2.5 mb-8" id="category-tabs">
+            <button onclick="filterCategory('Todos')" data-cat="Todos" class="cat-tab active chrome-btn px-5 py-2.5 rounded-xl text-sm font-bold">
+                Todos (8)
+            </button>
+            <button onclick="filterCategory('Turbos')" data-cat="Turbos" class="cat-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-obsidian-800 text-chrome-300 hover:text-white border border-chrome-300/15">
+                Turbos
+            </button>
+            <button onclick="filterCategory('Válvulas de Alivio')" data-cat="Válvulas de Alivio" class="cat-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-obsidian-800 text-chrome-300 hover:text-white border border-chrome-300/15">
+                Válvulas de Alivio (BOV)
+            </button>
+            <button onclick="filterCategory('Wastegates & Kits')" data-cat="Wastegates & Kits" class="cat-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-obsidian-800 text-chrome-300 hover:text-white border border-chrome-300/15">
+                Wastegates & Kits
+            </button>
+        </div>
+
+        <!-- Products Grid -->
+        <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Injected via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-catalog" class="hidden text-center py-16 bg-obsidian-800/50 rounded-2xl border border-chrome-300/15">
+            <p class="text-lg font-display font-bold text-white">Sin coincidencias en el inventario</p>
+            <p class="text-sm text-chrome-400 mt-1">Prueba con otro término de búsqueda o restablece los filtros.</p>
+            <button onclick="resetFilters()" class="mt-4 chrome-btn px-5 py-2.5 text-sm font-bold rounded-xl">
+                Mostrar todo el catálogo
+            </button>
+        </div>
+    </section>
+
+    <!-- Interactive Boost Setup Configurator -->
+    <section id="configurador" class="py-16 sm:py-20 bg-obsidian-950 border-y border-chrome-300/15 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-chrome-300/25 text-chrome-200 text-xs font-mono font-bold uppercase tracking-wider">
+                    ⚙ ASISTENTE DE CONFIGURACIÓN APEX
+                </span>
+                <h2 class="font-display font-bold text-3xl sm:text-4xl text-white mt-3">
+                    CONFIGURADOR DE SETUP BOOST
+                </h2>
+                <p class="text-chrome-400 text-sm sm:text-base mt-2">
+                    Selecciona la cilindrada de tu motor, potencia objetivo y acústica de descarga para obtener el paquete ideal de Turbo + Válvula de Alivio con <strong class="text-white">10% de descuento</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Parameters -->
+                <div class="lg:col-span-6 brushed-panel rounded-2xl p-6 sm:p-8 flex flex-col justify-between space-y-6">
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-chrome-400 mb-3">1. Cilindrada del Motor</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button type="button" onclick="selectAdvisorOption('engine', 'small', this)" class="adv-btn-engine active p-3.5 rounded-xl border border-white bg-white/15 text-white text-center transition-all">
+                                <span class="block font-display font-bold text-base">1.4L – 1.8L</span>
+                                <span class="text-[11px] text-chrome-300">4 Cil. Compacto</span>
+                            </button>
+                            <button type="button" onclick="selectAdvisorOption('engine', 'medium', this)" class="adv-btn-engine p-3.5 rounded-xl border border-chrome-300/15 bg-obsidian-900 text-chrome-300 hover:border-chrome-300/40 text-center transition-all">
+                                <span class="block font-display font-bold text-base">2.0L – 2.5L</span>
+                                <span class="text-[11px] text-chrome-400">4L / 5L Performance</span>
+                            </button>
+                            <button type="button" onclick="selectAdvisorOption('engine', 'large', this)" class="adv-btn-engine p-3.5 rounded-xl border border-chrome-300/15 bg-obsidian-900 text-chrome-300 hover:border-chrome-300/40 text-center transition-all">
+                                <span class="block font-display font-bold text-base">3.0L+ V6/I6</span>
+                                <span class="text-[11px] text-chrome-400">Alto Desplazamiento</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-chrome-400 mb-3">2. Meta de Potencia (HP)</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <button type="button" onclick="selectAdvisorOption('hp', 'street', this)" class="adv-btn-hp active p-3.5 rounded-xl border border-white bg-white/15 text-white text-center transition-all">
+                                <span class="block font-display font-bold text-base">250–380 HP</span>
+                                <span class="text-[11px] text-chrome-300">Calle / Respuesta</span>
+                            </button>
+                            <button type="button" onclick="selectAdvisorOption('hp', 'track', this)" class="adv-btn-hp p-3.5 rounded-xl border border-chrome-300/15 bg-obsidian-900 text-chrome-300 hover:border-chrome-300/40 text-center transition-all">
+                                <span class="block font-display font-bold text-base">400–550 HP</span>
+                                <span class="text-[11px] text-chrome-400">Track Day / Roll</span>
+                            </button>
+                            <button type="button" onclick="selectAdvisorOption('hp', 'drag', this)" class="adv-btn-hp p-3.5 rounded-xl border border-chrome-300/15 bg-obsidian-900 text-chrome-300 hover:border-chrome-300/40 text-center transition-all">
+                                <span class="block font-display font-bold text-base">600+ HP</span>
+                                <span class="text-[11px] text-chrome-400">1/4 Milla / Pro</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-chrome-400 mb-3">3. Estilo de Descarga de Válvula (BOV)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <button type="button" onclick="selectAdvisorOption('sound', 'loud', this)" class="adv-btn-sound active p-3.5 rounded-xl border border-white bg-white/15 text-white text-left transition-all">
+                                <span class="block font-display font-bold text-sm">Atmosférica</span>
+                                <span class="text-[11px] text-chrome-300">Descarga abierta potente</span>
+                            </button>
+                            <button type="button" onclick="selectAdvisorOption('sound', 'sequential', this)" class="adv-btn-sound p-3.5 rounded-xl border border-chrome-300/15 bg-obsidian-900 text-chrome-300 hover:border-chrome-300/40 text-left transition-all">
+                                <span class="block font-display font-bold text-sm">Secuencial</span>
+                                <span class="text-[11px] text-chrome-400">Silbido metálico agudo</span>
+                            </button>
+                            <button type="button" onclick="selectAdvisorOption('sound', 'stealth', this)" class="adv-btn-sound p-3.5 rounded-xl border border-chrome-300/15 bg-obsidian-900 text-chrome-300 hover:border-chrome-300/40 text-left transition-all">
+                                <span class="block font-display font-bold text-sm">Recirculación</span>
+                                <span class="text-[11px] text-chrome-400">Discreta OEM+ / MAF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Recommended Package -->
+                <div class="lg:col-span-6 carbon-weave rounded-2xl border border-chrome-200/35 p-6 sm:p-8 flex flex-col justify-between shadow-2xl">
+                    <div>
+                        <div class="flex items-center justify-between border-b border-chrome-300/15 pb-4 mb-5">
+                            <div>
+                                <span class="text-xs font-mono text-chrome-400 uppercase tracking-widest">PAQUETE COMPATIBLE</span>
+                                <h3 id="advisor-setup-title" class="font-display font-bold text-xl sm:text-2xl text-white mt-0.5">
+                                    KIT APEX STREET-RESPONSE
+                                </h3>
+                            </div>
+                            <span id="advisor-psi-badge" class="px-3 py-1 rounded-xl bg-white/10 border border-chrome-200/30 text-white font-mono text-xs font-bold">
+                                18–24 PSI
+                            </span>
+                        </div>
+
+                        <p id="advisor-explanation" class="text-sm text-chrome-300 leading-relaxed mb-6">
+                            Configuración equilibrada para motores 1.4L a 1.8L que buscan spool inmediato desde bajas revoluciones y descarga atmosférica nítida.
+                        </p>
+
+                        <div class="space-y-3" id="advisor-items-container">
+                            <!-- Injected via JS -->
+                        </div>
+                    </div>
+
+                    <div class="pt-6 mt-6 border-t border-chrome-300/15 flex flex-col sm:flex-row items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs text-chrome-400 block">Precio del Paquete (10% Ahorro incluido)</span>
+                            <div class="flex items-baseline gap-2.5">
+                                <span id="advisor-combo-price" class="font-display font-bold text-2xl sm:text-3xl text-white">$16,245 MXN</span>
+                                <span id="advisor-original-price" class="text-xs text-chrome-500 line-through">$18,050 MXN</span>
+                            </div>
+                        </div>
+                        <button onclick="addAdvisorComboToCart()" class="w-full sm:w-auto chrome-btn inline-flex items-center justify-center gap-2 font-bold px-6 py-3.5 rounded-xl active:scale-95">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                            <span>Agregar Combo al Carrito</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CNC Engineering & Warranty Section -->
+    <section id="garantia" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="brushed-panel rounded-2xl p-8 sm:p-10 grid grid-cols-1 lg:grid-cols-3 gap-8 items-center">
+            <div class="lg:col-span-2 space-y-4">
+                <span class="text-chrome-400 font-mono text-xs uppercase tracking-widest font-bold">// ESTÁNDAR DE MANUFACTURA APEX GARAGE</span>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-white">
+                    PRECISIÓN MECANIZADA EN CADA PIEZA
+                </h2>
+                <p class="text-chrome-300 text-sm sm:text-base leading-relaxed">
+                    En <strong class="text-white">Apex Garage</strong> fabricamos nuestras líneas <span class="text-white font-semibold">Spool-X, Sonic-BOV y ThermoGate</span> utilizando bloques sólidos de aluminio aeroespacial 6061-T6 y rodetes de titanio balanceados dinámicamente. Cada unidad incluye número de serie grabado con láser y garantía directa de 12 meses.
+                </p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 pt-2">
+                    <div class="bg-obsidian-950/70 p-3 rounded-xl border border-white/10">
+                        <span class="font-display font-bold text-2xl chrome-text block">0.002 mm</span>
+                        <span class="text-xs text-chrome-400">Tolerancia de pistón CNC</span>
+                    </div>
+                    <div class="bg-obsidian-950/70 p-3 rounded-xl border border-white/10">
+                        <span class="font-display font-bold text-2xl text-white block">950 °C</span>
+                        <span class="text-xs text-chrome-400">Resistencia carcasa escape</span>
+                    </div>
+                    <div class="bg-obsidian-950/70 p-3 rounded-xl border border-white/10">
+                        <span class="font-display font-bold text-2xl chrome-text block">12 Meses</span>
+                        <span class="text-xs text-chrome-400">Garantía directa Apex</span>
+                    </div>
+                    <div class="bg-obsidian-950/70 p-3 rounded-xl border border-white/10">
+                        <span class="font-display font-bold text-2xl text-white block">+2,400</span>
+                        <span class="text-xs text-chrome-400">Envíos en todo México</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-obsidian-950 rounded-xl p-6 border border-chrome-300/20 space-y-4">
+                <h3 class="font-display font-bold text-lg text-white">Asesoría Técnica de Taller</h3>
+                <p class="text-xs text-chrome-400 leading-relaxed">
+                    ¿Necesitas confirmar el diámetro de brida (V-Band, T3, T4) o el resorte calibrado para el vacío de tu motor? Escribe directo a nuestro equipo de ingeniería.
+                </p>
+                <button onclick="showToast('Canal técnico Apex Garage: +52 (81) 8340-9910')" class="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-chrome-300/30 text-white font-bold text-sm flex items-center justify-center gap-2 transition-all">
+                    <svg class="w-4 h-4 text-chrome-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+                    <span>Contactar Ingeniería Apex</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-950 border-t border-chrome-300/15 pt-12 pb-8 text-sm text-chrome-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pb-10 border-b border-chrome-300/15">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-obsidian-900 border border-chrome-300/25 p-1.5 flex items-center justify-center shrink-0">
+                            <svg class="w-full h-full" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M28 134 C54 88 76 34 102 22 C116 16 127 24 136 42 C145 60 156 66 177 56 C161 68 144 76 131 66 C122 59 116 40 106 39 C93 38 74 79 44 128 Z" fill="#334155" stroke="#F8FAFC" stroke-width="2"/>
+                                <path d="M64 102 C77 77 88 52 103 48 C115 45 124 61 133 78 L120 84 C113 71 108 61 102 62 C95 64 85 83 76 99 Z" fill="#1E293B" stroke="#CBD5E1" stroke-width="2"/>
+                                <path d="M14 168 C33 130 62 105 112 88 C152 74 184 62 206 43 C192 66 162 84 114 101 C72 116 48 134 39 152 C49 144 63 139 76 138 C59 148 44 162 35 171 C26 174 18 173 14 168 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+                                <path d="M46 141 C72 121 108 107 148 92 C173 82 191 72 203 58 C191 78 170 92 140 104 C104 118 72 128 46 141 Z" fill="#F8FAFC"/>
+                                <path d="M92 126 C118 119 138 124 152 144 C163 159 175 168 197 171 C174 175 153 172 141 154 C129 136 114 128 92 126 Z" fill="#1E293B" stroke="#E2E8F0" stroke-width="2"/>
+                                <path d="M153 102 C164 97 175 91 183 84 C174 102 173 123 184 146 C188 154 193 161 199 166 C185 161 174 148 167 131 C162 119 159 109 153 102 Z" fill="#1E293B" stroke="#E2E8F0" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-xl tracking-wider text-white block">
+                            APEX <span class="chrome-text">GARAGE</span>
+                        </span>
+                    </div>
+                    <p class="text-xs leading-relaxed">
+                        División de alto rendimiento especializada en turbocargadores serie Spool-X, válvulas de alivio Sonic-BOV y sistemas de inducción en aluminio cromado.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-3">Líneas de Producto</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li><a href="#catalogo" onclick="filterCategory('Turbos')" class="hover:text-white transition-colors">Serie Apex Spool-X & GTR</a></li>
+                        <li><a href="#catalogo" onclick="filterCategory('Válvulas de Alivio')" class="hover:text-white transition-colors">Válvulas Sonic-BOV & Vortex-Q</a></li>
+                        <li><a href="#catalogo" onclick="filterCategory('Válvulas de Alivio')" class="hover:text-white transition-colors">Válvulas Stealth-Recirc 50mm</a></li>
+                        <li><a href="#catalogo" onclick="filterCategory('Wastegates & Kits')" class="hover:text-white transition-colors">Wastegates ThermoGate & Tubería</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-3">Centro de Distribución</h4>
+                    <ul class="space-y-2 text-xs">
+                        <li>📍 Blvd. Parque Industrial Automotriz #805, Monterrey, N.L.</li>
+                        <li>📞 Línea Técnica: +52 (81) 8340-9910</li>
+                        <li>✉️ ventas@apexgarage-chrome.mx</li>
+                        <li>🕒 Lun - Vie: 9:00 AM - 7:00 PM | Sáb: 10:00 AM - 2:00 PM</li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-white uppercase tracking-wider text-xs mb-3">Métodos de Pago</h4>
+                    <p class="text-xs mb-3">Transacciones cifradas con respaldo bancario y envío asegurado hasta la puerta de tu taller.</p>
+                    <div class="flex flex-wrap gap-2 text-[11px] font-mono font-bold text-chrome-200">
+                        <span class="px-2.5 py-1 rounded bg-obsidian-800 border border-chrome-300/20">VISA / MC</span>
+                        <span class="px-2.5 py-1 rounded bg-obsidian-800 border border-chrome-300/20">SPEI</span>
+                        <span class="px-2.5 py-1 rounded bg-obsidian-800 border border-chrome-300/20">MERCADO PAGO</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-chrome-500">
+                <p>© 2026 APEX GARAGE Chrome & Performance Parts. Todos los derechos reservados.</p>
+                <p>Precios en Pesos Mexicanos (MXN) • IVA Incluido.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Technical Specs Modal -->
+    <div id="specs-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-chrome-300/25 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 border-b border-chrome-300/15 bg-obsidian-950">
+                <div class="flex items-center gap-2">
+                    <span id="modal-category-badge" class="px-2.5 py-0.5 rounded text-[11px] font-mono font-bold uppercase bg-white/10 text-white border border-chrome-300/30">TURBO</span>
+                    <span class="text-xs font-mono text-chrome-400" id="modal-sku">SKU: APX-001</span>
+                </div>
+                <button onclick="closeSpecsModal()" class="p-1.5 rounded-lg text-chrome-400 hover:text-white hover:bg-white/10">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <div class="p-6 max-h-[80vh] overflow-y-auto space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-6 items-center">
+                    <div id="modal-illustration" class="sm:col-span-5 bg-obsidian-950 rounded-xl p-4 border border-chrome-300/15 flex items-center justify-center h-44">
+                        <!-- SVG injected -->
+                    </div>
+                    <div class="sm:col-span-7 space-y-2">
+                        <h3 id="modal-title" class="font-display font-bold text-xl sm:text-2xl text-white">Producto</h3>
+                        <p id="modal-price" class="font-display font-bold text-2xl chrome-text">$0 MXN</p>
+                        <p id="modal-description" class="text-sm text-chrome-300 leading-relaxed">Descripción.</p>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-display font-bold text-xs uppercase tracking-wider text-chrome-400 mb-3">Especificaciones de Ingeniería</h4>
+                    <div id="modal-specs-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <!-- Specs injected -->
+                    </div>
+                </div>
+
+                <div class="bg-obsidian-950/90 rounded-xl p-4 border border-chrome-300/15">
+                    <span class="text-xs font-bold text-white uppercase tracking-wider block mb-1.5">Contenido del Empaque:</span>
+                    <p id="modal-box-contents" class="text-xs text-chrome-300"></p>
+                </div>
+            </div>
+
+            <div class="px-6 py-4 bg-obsidian-950 border-t border-chrome-300/15 flex flex-col sm:flex-row items-center justify-end gap-3">
+                <button onclick="closeSpecsModal()" class="w-full sm:w-auto px-5 py-2.5 rounded-xl border border-chrome-300/20 text-sm font-medium text-chrome-300 hover:text-white">
+                    Cerrar
+                </button>
+                <button id="modal-add-btn" class="w-full sm:w-auto chrome-btn px-6 py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                    <span>Agregar al Carrito</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-out Cart Drawer -->
+    <div id="cart-overlay" onclick="toggleCartDrawer(false)" class="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-obsidian-900 border-l border-chrome-300/20 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-4 border-b border-chrome-300/15 flex items-center justify-between bg-obsidian-950">
+            <div class="flex items-center gap-2.5">
+                <svg class="w-5 h-5 text-chrome-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                <h3 class="font-display font-bold text-lg text-white">CARRITO APEX GARAGE</h3>
+            </div>
+            <button onclick="toggleCartDrawer(false)" class="p-2 rounded-lg text-chrome-400 hover:text-white hover:bg-white/10">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <!-- Free Shipping Bar -->
+        <div class="px-6 py-3 bg-obsidian-800/80 border-b border-chrome-300/15">
+            <div class="flex justify-between text-xs mb-1.5">
+                <span id="shipping-status-text" class="text-chrome-300 font-medium">Agrega $4,500 MXN para envío gratis</span>
+                <span id="shipping-percent" class="text-white font-mono font-bold">0%</span>
+            </div>
+            <div class="w-full h-2 bg-obsidian-950 rounded-full overflow-hidden">
+                <div id="shipping-progress-bar" class="h-full bg-gradient-to-r from-chrome-500 via-chrome-200 to-white transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div id="cart-items-container" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamic items -->
+        </div>
+
+        <div id="cart-footer" class="p-6 bg-obsidian-950 border-t border-chrome-300/15 space-y-4">
+            <div class="flex gap-2">
+                <input type="text" id="promo-input" placeholder="Código (ej. APEX10)" class="flex-1 bg-obsidian-800 border border-chrome-300/20 rounded-xl px-3.5 py-2 text-xs text-white uppercase placeholder-chrome-500 outline-none focus:border-white">
+                <button onclick="applyPromoCode()" class="px-4 py-2 rounded-xl bg-obsidian-700 hover:bg-obsidian-600 text-xs font-bold text-white border border-white/10 transition-colors">
+                    Aplicar
+                </button>
+            </div>
+            <p id="promo-feedback" class="text-xs hidden"></p>
+
+            <div class="space-y-1.5 text-sm">
+                <div class="flex justify-between text-chrome-400">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0 MXN</span>
+                </div>
+                <div id="discount-row" class="hidden flex justify-between text-emerald-400 font-medium">
+                    <span>Descuento (APEX10 - 10%)</span>
+                    <span id="cart-discount">-$0 MXN</span>
+                </div>
+                <div class="flex justify-between text-chrome-400">
+                    <span>Envío asegurado</span>
+                    <span id="cart-shipping">$250 MXN</span>
+                </div>
+                <div class="flex justify-between text-white font-display font-bold text-lg pt-2 border-t border-chrome-300/15">
+                    <span>Total a Pagar</span>
+                    <span id="cart-total" class="chrome-text">$0 MXN</span>
+                </div>
+            </div>
+
+            <button id="checkout-btn" onclick="openCheckoutModal()" disabled class="w-full py-3.5 rounded-xl chrome-btn disabled:opacity-40 disabled:cursor-not-allowed font-bold text-sm">
+                Finalizar Pedido
+            </button>
+        </div>
+    </aside>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-obsidian-900 border border-chrome-300/25 rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="px-6 py-4 bg-obsidian-950 border-b border-chrome-300/15 flex items-center justify-between">
+                <h3 class="font-display font-bold text-lg text-white">ORDEN DE COMPRA • APEX GARAGE</h3>
+                <button onclick="closeCheckoutModal()" class="p-1.5 rounded-lg text-chrome-400 hover:text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <form id="checkout-form" onsubmit="processCheckout(event)" class="p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+                <div>
+                    <label class="block text-xs font-semibold text-chrome-300 mb-1">Nombre completo del destinatario *</label>
+                    <input type="text" required id="cust-name" placeholder="Ej. Mateo Valdés — Taller Apex Tuning" class="w-full bg-obsidian-950 border border-chrome-300/20 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-white">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-chrome-300 mb-1">Teléfono / WhatsApp *</label>
+                        <input type="tel" required id="cust-phone" placeholder="10 dígitos" class="w-full bg-obsidian-950 border border-chrome-300/20 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-white">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-chrome-300 mb-1">Vehículo / Motor</label>
+                        <input type="text" id="cust-car" placeholder="Ej. Cupra León 2.0 TSI Stage 3" class="w-full bg-obsidian-950 border border-chrome-300/20 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-white">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-chrome-300 mb-1">Dirección de envío (Calle, Colonia, CP, Ciudad, Estado) *</label>
+                    <textarea required id="cust-address" rows="2" placeholder="Av. Constitución 1420, Col. Centro, CP 64000, Monterrey, N.L." class="w-full bg-obsidian-950 border border-chrome-300/20 rounded-xl px-4 py-2.5 text-sm text-white outline-none focus:border-white"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-chrome-300 mb-2">Método de Pago *</label>
+                    <div class="grid grid-cols-3 gap-2.5">
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Tarjeta Crédito/Débito" checked class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-chrome-300/20 bg-obsidian-950 peer-checked:border-white peer-checked:bg-white/10 text-center">
+                                <span class="block text-xs font-bold text-white">Tarjeta</span>
+                                <span class="text-[10px] text-chrome-400">3, 6 y 12 MSI</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Transferencia SPEI" class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-chrome-300/20 bg-obsidian-950 peer-checked:border-white peer-checked:bg-white/10 text-center">
+                                <span class="block text-xs font-bold text-white">SPEI</span>
+                                <span class="text-[10px] text-chrome-400">Inmediato 24/7</span>
+                            </div>
+                        </label>
+                        <label class="cursor-pointer">
+                            <input type="radio" name="payment" value="Mercado Pago" class="peer sr-only">
+                            <div class="p-3 rounded-xl border border-chrome-300/20 bg-obsidian-950 peer-checked:border-white peer-checked:bg-white/10 text-center">
+                                <span class="block text-xs font-bold text-white">Mercado Pago</span>
+                                <span class="text-[10px] text-chrome-400">Protegido</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="bg-obsidian-950 p-4 rounded-xl border border-chrome-300/15 flex items-center justify-between">
+                    <span class="text-xs text-chrome-400">Total a Pagar:</span>
+                    <span id="checkout-final-amount" class="font-display font-bold text-xl chrome-text">$0 MXN</span>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl chrome-btn font-bold text-sm">
+                    Confirmar Orden y Generar Folio
+                </button>
+            </form>
+
+            <!-- Confirmation Receipt -->
+            <div id="order-receipt" class="hidden p-6 space-y-5 text-center">
+                <div class="w-16 h-16 rounded-2xl bg-obsidian-950 border border-chrome-200/35 p-2.5 flex items-center justify-center mx-auto shadow-lg relative">
+                    <svg class="w-full h-full" viewBox="0 0 220 190" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M28 134 C54 88 76 34 102 22 C116 16 127 24 136 42 C145 60 156 66 177 56 C161 68 144 76 131 66 C122 59 116 40 106 39 C93 38 74 79 44 128 Z" fill="#334155" stroke="#F8FAFC" stroke-width="2"/>
+                        <path d="M64 102 C77 77 88 52 103 48 C115 45 124 61 133 78 L120 84 C113 71 108 61 102 62 C95 64 85 83 76 99 Z" fill="#1E293B" stroke="#CBD5E1" stroke-width="2"/>
+                        <path d="M14 168 C33 130 62 105 112 88 C152 74 184 62 206 43 C192 66 162 84 114 101 C72 116 48 134 39 152 C49 144 63 139 76 138 C59 148 44 162 35 171 C26 174 18 173 14 168 Z" fill="#0F172A" stroke="#FFFFFF" stroke-width="2"/>
+                        <path d="M46 141 C72 121 108 107 148 92 C173 82 191 72 203 58 C191 78 170 92 140 104 C104 118 72 128 46 141 Z" fill="#F8FAFC"/>
+                        <path d="M92 126 C118 119 138 124 152 144 C163 159 175 168 197 171 C174 175 153 172 141 154 C129 136 114 128 92 126 Z" fill="#1E293B" stroke="#E2E8F0" stroke-width="2"/>
+                        <path d="M153 102 C164 97 175 91 183 84 C174 102 173 123 184 146 C188 154 193 161 199 166 C185 161 174 148 167 131 C162 119 159 109 153 102 Z" fill="#1E293B" stroke="#E2E8F0" stroke-width="2"/>
+                    </svg>
+                    <span class="absolute -bottom-1.5 -right-1.5 w-6 h-6 rounded-full bg-emerald-400 text-obsidian-950 flex items-center justify-center shadow">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                    </span>
+                </div>
+                <div>
+                    <span class="text-xs font-mono text-emerald-400 uppercase tracking-widest">PEDIDO REGISTRADO</span>
+                    <h4 class="font-display font-bold text-2xl text-white mt-1">¡ORDEN CONFIRMADA!</h4>
+                    <p id="receipt-order-id" class="text-xs font-mono text-chrome-400 mt-1">Folio: #APX-2026-8841</p>
+                </div>
+                <div id="receipt-details" class="bg-obsidian-950 rounded-xl p-4 border border-chrome-300/15 text-left text-xs space-y-2 text-chrome-300">
+                    <!-- Populated via JS -->
+                </div>
+                <button onclick="finishAndResetOrder()" class="w-full py-3 rounded-xl chrome-btn font-bold text-sm">
+                    Continuar en la Tienda
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. INVENTED APEX GARAGE PRODUCT CATALOG
+        // ==========================================
+        const products = [
+            {
+                id: 'apex-spool-x1',
+                sku: 'APX-SPX1-CR',
+                name: 'Turbo Apex Spool-X1 Ceramic Ball Bearing',
+                category: 'Turbos',
+                price: 18490,
+                hpRating: 580,
+                psiMax: '34 PSI',
+                badge: 'TOP VENTAS',
+                shortDesc: 'Turbocargador insignia con caracol cromo espejo, doble rodamiento cerámico y rueda compresora Billet de respuesta instantánea.',
+                specs: {
+                    'Rango de Potencia': '420 – 580 HP',
+                    'Presión Máxima': '34 PSI Continuos',
+                    'Relación A/R': '0.64 Anti-Surge / 0.82 Escape',
+                    'Rodamientos': 'Dual Ceramic Ball Bearing',
+                    'Acabado Carcasa': 'Cromo Pulido Espejo',
+                    'Lubricación': 'Agua y Aceite (AN-4 / AN-6)'
+                },
+                boxContents: 'Turbo Apex Spool-X1, bridas AN de lubricación, empaques multicapa de acero y certificado de balanceo láser VSR.'
+            },
+            {
+                id: 'apex-twin-vortex',
+                sku: 'APX-GTR62-CR',
+                name: 'Turbo Apex Twin-Vortex GTR-62 Billet',
+                category: 'Turbos',
+                price: 24900,
+                hpRating: 750,
+                psiMax: '40 PSI',
+                badge: 'PRO TRACK',
+                shortDesc: 'Arquitectura Twin-Scroll de alto caudal con rodete forjado de titanio para proyectos de pista y 1/4 de milla.',
+                specs: {
+                    'Rango de Potencia': '550 – 750 HP',
+                    'Presión Máxima': '40 PSI',
+                    'Brida de Escape': 'T4 Twin Scroll Dividida',
+                    'Rodete Compresor': '62mm / 84mm Titanio Forged',
+                    'Eje Turbina': 'Aleación Inconel 713C',
+                    'Garantía': '12 Meses Uso Extremo'
+                },
+                boxContents: 'Turbo Apex Twin-Vortex GTR-62, abrazadera V-Band de salida, empaque T4 dividido y placa serializada.'
+            },
+            {
+                id: 'apex-micro-boost',
+                sku: 'APX-MBK04-CR',
+                name: 'Turbo Apex Micro-Boost K04-Pro',
+                category: 'Turbos',
+                price: 14200,
+                hpRating: 360,
+                psiMax: '25 PSI',
+                badge: 'STREET / DAILY',
+                shortDesc: 'Diseño compacto de montaje directo para motores 1.8T y 2.0T que elimina el turbo-lag en ciudad y carretera.',
+                specs: {
+                    'Rango de Potencia': '280 – 360 HP',
+                    'Presión Máxima': '25 PSI',
+                    'Spool Efectivo': 'Desde 2,400 RPM',
+                    'Actuador': 'Wastegate interna reforzada 18 PSI',
+                    'Rueda Compresora': 'Aluminio CNC 6+6 Aspas',
+                    'Instalación': 'Direct Bolt-On OEM+'
+                },
+                boxContents: 'Turbo Apex Micro-Boost K04-Pro calibrado, kit de birlos de alta resistencia y juntas metálicas.'
+            },
+            {
+                id: 'apex-sonic-bov',
+                sku: 'APX-SBV50-CR',
+                name: 'Válvula de Alivio Apex Sonic-BOV Dual Port',
+                category: 'Válvulas de Alivio',
+                price: 3850,
+                hpRating: 850,
+                psiMax: '38 PSI',
+                badge: 'EDICIÓN CROMO',
+                shortDesc: 'Mecanizada en aluminio CNC 6061-T6 con acabado cromo cepillado. Descarga atmosférica ajustable de sonido agresivo.',
+                specs: {
+                    'Diámetro Pistón': '50mm Alto Flujo CNC',
+                    'Acabado': 'Cromo Cepillado Anodizado',
+                    'Tipo Descarga': 'Atmosférica / Dual Port Ajustable',
+                    'Presión Soportada': 'Hasta 38 PSI',
+                    'Brida': 'V-Band Aluminio Soldable',
+                    'Sellado': 'Doble O-Ring Viton Térmico'
+                },
+                boxContents: 'Válvula Apex Sonic-BOV, brida V-Band de aluminio, abrazadera inox, 2 resortes calibrados (14 y 20 PSI).'
+            },
+            {
+                id: 'apex-vortex-q',
+                sku: 'APX-VTQ-CR',
+                name: 'Válvula de Alivio Apex Vortex-Q Sequential',
+                category: 'Válvulas de Alivio',
+                price: 4490,
+                hpRating: 700,
+                psiMax: '36 PSI',
+                badge: 'SONIDO SECUENCIAL',
+                shortDesc: 'Sistema secuencial de doble pistón que evita cualquier fuga en ralentí y genera un silbido metálico de alta frecuencia.',
+                specs: {
+                    'Arquitectura': 'Secuencial Pull-Type Cero Fugas',
+                    'Difusor Acústico': 'Triple Aleta Cromada',
+                    'Cuerpo': 'Aluminio Billet Monobloque',
+                    'Presión Máxima': '36 PSI sin ajuste manual',
+                    'Conexión': 'Brida Universal + Adaptador 2.5"',
+                    'Temperatura Op.': '-30°C a +240°C'
+                },
+                boxContents: 'Válvula Apex Vortex-Q, adaptador para tubería de 2.5", seguro C-Clip reforzado y filtro de vacío.'
+            },
+            {
+                id: 'apex-stealth-recirc',
+                sku: 'APX-STR50-CR',
+                name: 'Válvula de Alivio Apex Stealth-Recirc 50mm',
+                category: 'Válvulas de Alivio',
+                price: 3290,
+                hpRating: 550,
+                psiMax: '30 PSI',
+                badge: 'COMPATIBLE MAF',
+                shortDesc: 'Configuración híbrida 50/50 o recirculación silenciosa ideal para autos con sensor MAF sin generar códigos de falla.',
+                specs: {
+                    'Modo Operación': 'Recirculante / Híbrida 50-50',
+                    'Puertos Manguera': '25mm y 34mm Incluidos',
+                    'Ajuste Superior': 'Perilla micrométrica cromada',
+                    'Material': 'Aluminio 6061-T6 Titanio/Cromo',
+                    'Presión Máxima': '30 PSI',
+                    'Aplicación': 'Plataformas Turbo OEM y Stage 2'
+                },
+                boxContents: 'Válvula Apex Stealth-Recirc, tapón ciego de conversión, conectores de manguera y abrazaderas.'
+            },
+            {
+                id: 'apex-thermogate',
+                sku: 'APX-TMG44-CR',
+                name: 'Wastegate Externa Apex ThermoGate 44mm',
+                category: 'Wastegates & Kits',
+                price: 5690,
+                hpRating: 850,
+                psiMax: '42 PSI',
+                badge: 'CONTROL PRECISO',
+                shortDesc: 'Regulador externo de presión de escape con válvula Nitronic 60, cabezal cromado y diafragma Nomex de alta resistencia.',
+                specs: {
+                    'Diámetro Válvula': '44mm Acero Nitronic 60',
+                    'Resortes Incluidos': '7, 14 y 21 PSI (Combinables)',
+                    'Conexiones': 'Entrada/Salida V-Band Inox 304',
+                    'Puertos Control': 'Doble puerto para Boost Controller',
+                    'Diafragma': 'Silicona con malla Nomex',
+                    'Acabado Superior': 'Cromo Satín Disipador'
+                },
+                boxContents: 'Wastegate Apex ThermoGate 44mm, 2 bridas V-Band soldables, 2 abrazaderas y set de 3 resortes.'
+            },
+            {
+                id: 'apex-coldflow-kit',
+                sku: 'APX-CFL63-CR',
+                name: 'Kit Intercooler + Tubería Cromo Apex ColdFlow',
+                category: 'Wastegates & Kits',
+                price: 8950,
+                hpRating: 650,
+                psiMax: '45 PSI',
+                badge: 'KIT COMPLETO',
+                shortDesc: 'Sistema completo de tubería en aluminio pulido cromo espejo de 2.5" con intercooler frontal Bar & Plate de alta eficiencia.',
+                specs: {
+                    'Diámetro Tubería': '2.5 Pulgadas (63mm) Cromo Espejo',
+                    'Núcleo Intercooler': 'Bar & Plate 550x180x65mm',
+                    'Coples': 'Silicona 4 Capas Reforzada',
+                    'Abrazaderas': '16x T-Bolt Acero Inoxidable',
+                    'Caída de Presión': '< 0.4 PSI a 600 CFM',
+                    'Capacidad Flujo': 'Hasta 650 HP'
+                },
+                boxContents: 'Intercooler frontal Apex, 8 tubos cromados mandrilados, 8 coples de silicona negra y 16 abrazaderas T-Bolt.'
+            }
+        ];
+
+        // Chrome Technical SVG Illustrations per Product
+        function getProductSVG(product) {
+            if (product.category === 'Turbos') {
+                return `
+                <svg class="w-32 h-32 drop-shadow-[0_8px_16px_rgba(226,232,240,0.22)]" viewBox="0 0 140 140" fill="none">
+                    <defs>
+                        <linearGradient id="cardChromeTurbo" x1="20" y1="20" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#F8FAFC"/>
+                            <stop offset="40%" stop-color="#64748B"/>
+                            <stop offset="70%" stop-color="#E2E8F0"/>
+                            <stop offset="100%" stop-color="#334155"/>
+                        </linearGradient>
+                    </defs>
+                    <circle cx="65" cy="72" r="46" fill="url(#cardChromeTurbo)" stroke="#FFFFFF" stroke-width="2"/>
+                    <path d="M65 26H118V56H98" stroke="#E2E8F0" stroke-width="2.5" fill="#1E293B"/>
+                    <rect x="116" y="22" width="6" height="38" rx="2" fill="#F8FAFC"/>
+                    <circle cx="65" cy="72" r="28" fill="#090A0D" stroke="#CBD5E1" stroke-width="2"/>
+                    <g stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round">
+                        <path d="M65 48C69 57 68 64 65 72"/>
+                        <path d="M86 60C77 62 71 66 65 72"/>
+                        <path d="M86 84C80 77 73 74 65 72"/>
+                        <path d="M65 96C61 87 62 80 65 72"/>
+                        <path d="M44 84C53 82 59 78 65 72"/>
+                        <path d="M44 60C50 67 57 70 65 72"/>
+                    </g>
+                    <circle cx="65" cy="72" r="6" fill="#CBD5E1"/>
+                </svg>`;
+            } else if (product.category === 'Válvulas de Alivio') {
+                return `
+                <svg class="w-32 h-32 drop-shadow-[0_8px_16px_rgba(226,232,240,0.22)]" viewBox="0 0 140 140" fill="none">
+                    <defs>
+                        <linearGradient id="cardChromeBov" x1="35" y1="20" x2="105" y2="105" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFFFFF"/>
+                            <stop offset="50%" stop-color="#94A3B8"/>
+                            <stop offset="100%" stop-color="#E2E8F0"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="44" y="22" width="52" height="14" rx="4" fill="url(#cardChromeBov)" stroke="#FFFFFF" stroke-width="1.2"/>
+                    <rect x="65" y="12" width="10" height="10" rx="2" fill="#CBD5E1"/>
+                    <rect x="48" y="36" width="44" height="34" rx="3" fill="#1E293B" stroke="#94A3B8" stroke-width="2"/>
+                    <line x1="48" y1="47" x2="92" y2="47" stroke="#475569" stroke-width="1.5"/>
+                    <line x1="48" y1="58" x2="92" y2="58" stroke="#475569" stroke-width="1.5"/>
+                    <rect x="38" y="70" width="64" height="22" rx="5" fill="url(#cardChromeBov)" stroke="#FFFFFF" stroke-width="1.8"/>
+                    <circle cx="52" cy="81" r="4.5" fill="#090A0D"/>
+                    <circle cx="70" cy="81" r="4.5" fill="#090A0D"/>
+                    <circle cx="88" cy="81" r="4.5" fill="#090A0D"/>
+                    <rect x="52" y="92" width="36" height="14" rx="2" fill="#94A3B8"/>
+                    <path d="M30 76L18 71M30 86L18 91M110 76L122 71M110 86L122 91" stroke="#F8FAFC" stroke-width="2" stroke-linecap="round"/>
+                </svg>`;
+            } else {
+                return `
+                <svg class="w-32 h-32 drop-shadow-[0_8px_16px_rgba(226,232,240,0.2)]" viewBox="0 0 140 140" fill="none">
+                    <rect x="46" y="24" width="48" height="22" rx="6" fill="#E2E8F0" stroke="#FFFFFF" stroke-width="1.5"/>
+                    <rect x="56" y="46" width="28" height="24" fill="#334155" stroke="#CBD5E1" stroke-width="1.5"/>
+                    <path d="M44 70H96V96H44V70Z" fill="#1E293B" stroke="#F8FAFC" stroke-width="2"/>
+                    <path d="M96 76H118V90H96" fill="#475569" stroke="#CBD5E1" stroke-width="2"/>
+                    <rect x="52" y="96" width="36" height="14" rx="2" fill="#CBD5E1"/>
+                    <circle cx="70" cy="83" r="6" fill="#F8FAFC"/>
+                </svg>`;
+            }
+        }
+
+        // ==========================================
+        // 2. CATALOG RENDERING & FILTERS
+        // ==========================================
+        let currentCategory = 'Todos';
+
+        function formatMXN(amount) {
+            return '$' + amount.toLocaleString('es-MX') + ' MXN';
+        }
+
+        function filterCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.cat-tab').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'cat-tab active chrome-btn px-5 py-2.5 rounded-xl text-sm font-bold';
+                } else {
+                    btn.className = 'cat-tab px-5 py-2.5 rounded-xl text-sm font-semibold transition-all bg-obsidian-800 text-chrome-300 hover:text-white border border-chrome-300/15';
+                }
+            });
+            renderCatalog();
+        }
+
+        function resetFilters() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('sort-select').value = 'featured';
+            filterCategory('Todos');
+        }
+
+        function renderCatalog() {
+            const searchQuery = document.getElementById('search-input').value.toLowerCase().trim();
+            const sortBy = document.getElementById('sort-select').value;
+            const grid = document.getElementById('products-grid');
+            const emptyState = document.getElementById('empty-catalog');
+
+            let filtered = products.filter(p => {
+                const matchCat = currentCategory === 'Todos' || p.category === currentCategory;
+                const matchSearch = !searchQuery || 
+                    p.name.toLowerCase().includes(searchQuery) ||
+                    p.shortDesc.toLowerCase().includes(searchQuery) ||
+                    p.category.toLowerCase().includes(searchQuery) ||
+                    Object.values(p.specs).some(val => val.toLowerCase().includes(searchQuery));
+                return matchCat && matchSearch;
+            });
+
+            if (sortBy === 'price-asc') filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === 'price-desc') filtered.sort((a, b) => b.price - a.price);
+            else if (sortBy === 'hp-desc') filtered.sort((a, b) => b.hpRating - a.hpRating);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(product => `
+                <article class="brushed-panel rounded-2xl flex flex-col justify-between overflow-hidden group">
+                    <div>
+                        <div class="relative bg-obsidian-950/90 p-6 flex items-center justify-center border-b border-chrome-300/10 h-48 overflow-hidden">
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-white/10 border border-chrome-200/30 text-white font-mono text-[10px] font-bold tracking-wider">
+                                ${product.badge}
+                            </span>
+                            <span class="absolute top-3 right-3 px-2 py-1 rounded-lg bg-black/70 border border-chrome-300/20 text-chrome-200 font-mono text-[11px] font-bold">
+                                ${product.psiMax}
+                            </span>
+                            <div class="transform group-hover:scale-105 transition-transform duration-300">
+                                ${getProductSVG(product)}
+                            </div>
+                        </div>
+
+                        <div class="p-5 space-y-3">
+                            <div class="flex items-center justify-between text-[11px] font-mono text-chrome-400">
+                                <span>${product.category}</span>
+                                <span>HASTA ${product.hpRating} HP</span>
+                            </div>
+
+                            <h3 class="font-display font-bold text-lg text-white leading-snug group-hover:text-chrome-200 transition-colors">
+                                ${product.name}
+                            </h3>
+
+                            <p class="text-xs text-chrome-400 line-clamp-2 leading-relaxed">
+                                ${product.shortDesc}
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-2 space-y-3">
+                        <div class="pt-3 border-t border-chrome-300/15 flex items-baseline justify-between">
+                            <span class="font-display font-bold text-xl chrome-text">${formatMXN(product.price)}</span>
+                            <span class="text-[11px] text-emerald-400 font-medium">● Disponible</span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2">
+                            <button onclick="openSpecsModal('${product.id}')" class="px-3 py-2.5 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-chrome-300/20 text-xs font-semibold text-chrome-200 transition-colors">
+                                Ficha Técnica
+                            </button>
+                            <button onclick="addToCart('${product.id}')" class="chrome-btn px-3 py-2.5 rounded-xl text-xs font-bold active:scale-95 flex items-center justify-center gap-1.5">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+                                <span>Agregar</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        // ==========================================
+        // 3. TECHNICAL SPECIFICATIONS MODAL
+        // ==========================================
+        function openSpecsModal(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            document.getElementById('modal-category-badge').textContent = product.category;
+            document.getElementById('modal-sku').textContent = `SKU: ${product.sku}`;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatMXN(product.price);
+            document.getElementById('modal-description').textContent = product.shortDesc;
+            document.getElementById('modal-box-contents').textContent = product.boxContents;
+            document.getElementById('modal-illustration').innerHTML = getProductSVG(product);
+
+            document.getElementById('modal-specs-grid').innerHTML = Object.entries(product.specs).map(([key, val]) => `
+                <div class="bg-obsidian-950 p-3 rounded-xl border border-chrome-300/15">
+                    <span class="block text-[10px] text-chrome-400 uppercase">${key}</span>
+                    <span class="font-display font-bold text-xs sm:text-sm text-white mt-0.5 block">${val}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('modal-add-btn').onclick = () => {
+                addToCart(product.id);
+                closeSpecsModal();
+            };
+
+            const modal = document.getElementById('specs-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSpecsModal() {
+            const modal = document.getElementById('specs-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // ==========================================
+        // 4. BOOST SETUP CONFIGURATOR
+        // ==========================================
+        const advisorState = { engine: 'small', hp: 'street', sound: 'loud' };
+        let currentRecommendedIds = ['apex-micro-boost', 'apex-sonic-bov'];
+
+        function selectAdvisorOption(type, value, btnElement) {
+            advisorState[type] = value;
+            const groupClass = `.adv-btn-${type}`;
+            document.querySelectorAll(groupClass).forEach(btn => {
+                btn.className = `${groupClass.slice(1)} p-3.5 rounded-xl border border-chrome-300/15 bg-obsidian-900 text-chrome-300 hover:border-chrome-300/40 ${type === 'sound' ? 'text-left' : 'text-center'} transition-all`;
+            });
+            btnElement.className = `${groupClass.slice(1)} active p-3.5 rounded-xl border border-white bg-white/15 text-white ${type === 'sound' ? 'text-left' : 'text-center'} transition-all`;
+            updateAdvisorRecommendation();
+        }
+
+        function updateAdvisorRecommendation() {
+            let turboId = 'apex-micro-boost';
+            let bovId = 'apex-sonic-bov';
+            let setupTitle = 'KIT APEX STREET-RESPONSE';
+            let psiRange = '18–24 PSI';
+            let explanation = 'Configuración equilibrada para motores 1.4L a 1.8L que buscan spool inmediato desde bajas revoluciones y descarga atmosférica nítida.';
+
+            if (advisorState.hp === 'street' && advisorState.engine === 'small') {
+                turboId = 'apex-micro-boost';
+                setupTitle = 'KIT APEX STREET-RESPONSE';
+                psiRange = '18–24 PSI';
+                explanation = 'Ideal para motores 1.4L a 1.8L. Respuesta rápida desde 2,400 RPM con entrega lineal de torque.';
+            } else if (advisorState.hp === 'drag' || advisorState.engine === 'large') {
+                turboId = 'apex-twin-vortex';
+                setupTitle = 'KIT APEX TWIN-VORTEX PRO DRAG';
+                psiRange = '28–40 PSI';
+                explanation = 'Arquitectura Twin-Scroll de alto volumen diseñada para motores de 6 cilindros o preparaciones forjadas arriba de 600 HP.';
+            } else {
+                turboId = 'apex-spool-x1';
+                setupTitle = 'KIT APEX SPOOL-X1 TRACK EDITION';
+                psiRange = '22–34 PSI';
+                explanation = 'El balance óptimo entre respuesta cerámic-ball-bearing en curvas y empuje sostenido en rectas largas.';
+            }
+
+            if (advisorState.sound === 'sequential') bovId = 'apex-vortex-q';
+            else if (advisorState.sound === 'stealth') bovId = 'apex-stealth-recirc';
+            else bovId = 'apex-sonic-bov';
+
+            currentRecommendedIds = [turboId, bovId];
+
+            const turbo = products.find(p => p.id === turboId);
+            const bov = products.find(p => p.id === bovId);
+            const rawSum = turbo.price + bov.price;
+            const comboPrice = Math.round(rawSum * 0.90);
+
+            document.getElementById('advisor-setup-title').textContent = setupTitle;
+            document.getElementById('advisor-psi-badge').textContent = psiRange;
+            document.getElementById('advisor-explanation').textContent = explanation;
+            document.getElementById('advisor-combo-price').textContent = formatMXN(comboPrice);
+            document.getElementById('advisor-original-price').textContent = formatMXN(rawSum);
+
+            document.getElementById('advisor-items-container').innerHTML = [turbo, bov].map(item => `
+                <div class="bg-obsidian-950/90 border border-chrome-300/15 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-lg bg-obsidian-800 border border-chrome-300/25 flex items-center justify-center shrink-0 text-white font-mono font-bold text-[11px]">
+                            ${item.category === 'Turbos' ? 'TURBO' : 'BOV'}
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-sm text-white">${item.name}</h4>
+                            <span class="text-xs text-chrome-400">Soporta ${item.hpRating} HP • ${item.psiMax}</span>
+                        </div>
+                    </div>
+                    <span class="font-mono text-xs font-bold text-chrome-200 shrink-0">${formatMXN(item.price)}</span>
+                </div>
+            `).join('');
+        }
+
+        function addAdvisorComboToCart() {
+            currentRecommendedIds.forEach(id => addToCart(id, false));
+            showToast('¡Paquete Apex Chrome agregado al carrito!');
+            toggleCartDrawer(true);
+        }
+
+        // ==========================================
+        // 5. SHOPPING CART & CHECKOUT SIMULATOR
+        // ==========================================
+        let cart = [];
+        let discountApplied = false;
+        const FREE_SHIPPING_THRESHOLD = 4500;
+
+        function addToCart(productId, notify = true) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
+
+            updateCartUI();
+            if (notify) showToast(`Agregado: ${product.name}`);
+        }
+
+        function updateItemQty(productId, delta) {
+            const index = cart.findIndex(item => item.id === productId);
+            if (index === -1) return;
+
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
+        }
+
+        function applyPromoCode() {
+            const input = document.getElementById('promo-input').value.trim().toUpperCase();
+            const feedback = document.getElementById('promo-feedback');
+
+            if (input === 'APEX10') {
+                discountApplied = true;
+                feedback.textContent = '✓ Cupón APEX10 activado: 10% de descuento aplicado.';
+                feedback.className = 'text-xs text-emerald-400 font-medium block';
+            } else {
+                discountApplied = false;
+                feedback.textContent = '✕ Código no válido. Usa APEX10 para 10% dto.';
+                feedback.className = 'text-xs text-chrome-400 font-medium block';
+            }
+            updateCartUI();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const discount = discountApplied ? Math.round(subtotal * 0.10) : 0;
+            const afterDiscount = subtotal - discount;
+            const shipping = subtotal === 0 ? 0 : (afterDiscount >= FREE_SHIPPING_THRESHOLD ? 0 : 250);
+            const total = afterDiscount + shipping;
+            return { subtotal, discount, shipping, total };
+        }
+
+        function updateCartUI() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+
+            const container = document.getElementById('cart-items-container');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-2xl bg-obsidian-800 border border-chrome-300/15 flex items-center justify-center text-chrome-500">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+                        </div>
+                        <p class="font-display font-bold text-white">Tu carrito está vacío</p>
+                        <p class="text-xs text-chrome-400 max-w-xs">Selecciona turbos Spool-X o válvulas Sonic-BOV del catálogo para iniciar tu orden.</p>
+                    </div>
+                `;
+                checkoutBtn.disabled = true;
+            } else {
+                checkoutBtn.disabled = false;
+                container.innerHTML = cart.map(item => `
+                    <div class="bg-obsidian-850 border border-chrome-300/15 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                        <div class="min-w-0 flex-1">
+                            <span class="text-[10px] font-mono text-chrome-400 uppercase">${item.category}</span>
+                            <h4 class="font-display font-bold text-sm text-white truncate">${item.name}</h4>
+                            <span class="text-xs font-semibold text-chrome-200 block mt-0.5">${formatMXN(item.price)}</span>
+                        </div>
+
+                        <div class="flex items-center gap-2 bg-obsidian-950 rounded-lg p-1 border border-chrome-300/20">
+                            <button onclick="updateItemQty('${item.id}', -1)" class="w-7 h-7 rounded flex items-center justify-center text-chrome-300 hover:bg-white/10 font-bold">-</button>
+                            <span class="text-xs font-mono font-bold text-white w-5 text-center">${item.qty}</span>
+                            <button onclick="updateItemQty('${item.id}', 1)" class="w-7 h-7 rounded flex items-center justify-center text-chrome-300 hover:bg-white/10 font-bold">+</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const { subtotal, discount, shipping, total } = calculateTotals();
+            document.getElementById('cart-subtotal').textContent = formatMXN(subtotal);
+            document.getElementById('cart-total').textContent = formatMXN(total);
+
+            const discountRow = document.getElementById('discount-row');
+            if (discountApplied && subtotal > 0) {
+                discountRow.classList.remove('hidden');
+                document.getElementById('cart-discount').textContent = `-${formatMXN(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+            }
+
+            document.getElementById('cart-shipping').textContent = shipping === 0 && subtotal > 0 ? 'GRATIS' : formatMXN(shipping);
+
+            const pct = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+            document.getElementById('shipping-progress-bar').style.width = `${pct}%`;
+            document.getElementById('shipping-percent').textContent = `${pct}%`;
+
+            const statusText = document.getElementById('shipping-status-text');
+            if (subtotal >= FREE_SHIPPING_THRESHOLD) {
+                statusText.textContent = '✓ ¡ENVÍO ASEGURADO GRATIS DESBLOQUEADO!';
+                statusText.className = 'text-emerald-400 font-semibold';
+            } else {
+                const remaining = FREE_SHIPPING_THRESHOLD - subtotal;
+                statusText.textContent = `Agrega ${formatMXN(remaining)} para envío gratis`;
+                statusText.className = 'text-chrome-300 font-medium';
+            }
+        }
+
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            if (open) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        function openCheckoutModal() {
+            toggleCartDrawer(false);
+            const { total } = calculateTotals();
+            document.getElementById('checkout-final-amount').textContent = formatMXN(total);
+            document.getElementById('checkout-form').classList.remove('hidden');
+            document.getElementById('order-receipt').classList.add('hidden');
+
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            const modal = document.getElementById('checkout-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function processCheckout(e) {
+            e.preventDefault();
+            const name = document.getElementById('cust-name').value;
+            const phone = document.getElementById('cust-phone').value;
+            const car = document.getElementById('cust-car').value || 'Proyecto Personalizado';
+            const address = document.getElementById('cust-address').value;
+            const payment = document.querySelector('input[name="payment"]:checked').value;
+            const { total } = calculateTotals();
+
+            const folio = 'APX-2026-' + Math.floor(1000 + Math.random() * 9000);
+
+            document.getElementById('receipt-order-id').textContent = `Folio Oficial: #${folio}`;
+            document.getElementById('receipt-details').innerHTML = `
+                <p><strong class="text-white">Cliente:</strong> ${name} (${phone})</p>
+                <p><strong class="text-white">Vehículo:</strong> ${car}</p>
+                <p><strong class="text-white">Destino:</strong> ${address}</p>
+                <p><strong class="text-white">Pago:</strong> ${payment}</p>
+                <p class="pt-2 border-t border-chrome-300/15 text-white font-bold text-sm">Total Pagado: ${formatMXN(total)}</p>
+            `;
+
+            document.getElementById('checkout-form').classList.add('hidden');
+            document.getElementById('order-receipt').classList.remove('hidden');
+        }
+
+        function finishAndResetOrder() {
+            cart = [];
+            discountApplied = false;
+            document.getElementById('promo-input').value = '';
+            document.getElementById('promo-feedback').classList.add('hidden');
+            updateCartUI();
+            closeCheckoutModal();
+            showToast('Orden procesada en centro de distribución Apex.');
+        }
+
+        // ==========================================
+        // 6. UTILITIES
+        // ==========================================
+        function toggleMobileMenu() {
+            document.getElementById('mobile-menu').classList.toggle('hidden');
+        }
+
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-obsidian-850 border border-chrome-200/40 text-white px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2.5 text-xs font-semibold transform transition-all duration-300 translate-y-2 opacity-0';
+            toast.innerHTML = `
+                <span class="w-2 h-2 rounded-full bg-white"></span>
+                <span>${message}</span>
+            `;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 2800);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCatalog();
+            updateAdvisorRecommendation();
+            updateCartUI();
+        });
+    </script>
+</body>
+</html>
